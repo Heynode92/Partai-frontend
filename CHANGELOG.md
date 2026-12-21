@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-22
+
+- Redesigned mobile navigation as a right-side drawer with 320 ms entry and exit transitions, a blurred backdrop, active route indicators, grouped icon links and a pinned document shortcut.
+- Preserved native modal focus handling, Escape dismissal, backdrop dismissal, route navigation and reduced-motion support. Browsers without discrete visibility transitions receive a simplified motion fallback.
+- Passed typecheck and production build. Verified opening, closing, route changes, active links and backdrop dismissal in Chrome at mobile and tablet widths. Rechecked all 90 route and viewport combinations.
+
 ## 0.2.1 — 2026-12-22
 
 - Reworked the sticky masthead and mobile drawer with a larger crest, stacked branding, emerald surface, active navigation indicators and a compact document shortcut.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Files, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, Compass, Files, House, Landmark, Mail, MapPinned, Menu, MessageSquareText, Newspaper, Network, ShieldCheck, UserRound, X } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { branding } from '../lib/branding';
 import { groups } from '../data/navigation';
@@ -18,6 +19,32 @@ function Directory() {
       {group.links.map(([label, path]) => <NavLink key={path} to={path}>{label}</NavLink>)}
     </div>)}
   </div>;
+}
+
+const navigationIcons: Record<string, LucideIcon> = {
+  '/': House,
+  '/profil': Landmark,
+  '/visi-misi': Compass,
+  '/struktur': Network,
+  '/tokoh': UserRound,
+  '/wilayah': MapPinned,
+  '/program': BookOpen,
+  '/berita': Newspaper,
+  '/agenda': CalendarDays,
+  '/transparansi': ShieldCheck,
+  '/dokumen': Files,
+  '/keanggotaan': CircleUserRound,
+  '/aspirasi': MessageSquareText,
+  '/kontak': Mail,
+};
+
+function MobileLink({ label, path }: { label: string; path: string }) {
+  const Icon = navigationIcons[path] ?? ChevronRight;
+  return <NavLink to={path} end={path === '/'} className="mobile-nav-link">
+    <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+    <span>{label}</span>
+    <ChevronRight size={16} aria-hidden="true" />
+  </NavLink>;
 }
 
 function Header() {
@@ -41,6 +68,11 @@ function Header() {
       document.removeEventListener('focusin', dismiss);
     };
   }, []);
+
+  useEffect(() => {
+    drawer.current?.close();
+    setOpen('');
+  }, [pathname]);
 
   function dropdown(index: number) {
     const group = groups[index];
@@ -76,12 +108,35 @@ function Header() {
         {dropdown(2)}
       </nav>
       <Link className="button archive" to="/dokumen"><Files size={17} /> Pusat Dokumen</Link>
-      <button className="mobile-toggle" aria-label="Buka navigasi" aria-haspopup="dialog"
+      <button className="mobile-toggle" aria-label="Buka navigasi" aria-haspopup="dialog" aria-controls="mobile-navigation"
         onClick={() => drawer.current?.showModal()}><Menu /></button>
     </div>
-    <dialog ref={drawer} aria-label="Navigasi seluler">
-      <div className="masthead"><Brand masthead /><button aria-label="Tutup navigasi" onClick={() => drawer.current?.close()}><X /></button></div>
-      <nav><NavLink to="/">Beranda</NavLink><Directory /></nav>
+    <dialog id="mobile-navigation" className="mobile-drawer" ref={drawer} aria-label="Navigasi seluler"
+      onClick={event => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          event.currentTarget.close();
+        }
+      }}>
+      <div className="masthead drawer-masthead">
+        <Brand masthead />
+        <button type="button" className="drawer-close" aria-label="Tutup navigasi"
+          onClick={() => drawer.current?.close()} autoFocus><X size={22} /></button>
+      </div>
+      <nav className="drawer-scroll" aria-label="Menu utama seluler">
+        <MobileLink label="Beranda" path="/" />
+        {groups.map(group => <section className="drawer-group" key={group.title}>
+          <h2>{group.title}</h2>
+          {group.links.map(([label, path]) => <MobileLink key={path} label={label} path={path} />)}
+        </section>)}
+      </nav>
+      <div className="drawer-bottom">
+        <Link to="/dokumen" className="drawer-archive">
+          <Files size={19} aria-hidden="true" /> Pusat Dokumen <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
     </dialog>
   </header>;
 }
@@ -130,7 +185,7 @@ export function Layout() {
 
   return <>
     <a href="#content" className="skip" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Langsung ke konten</a>
-    <Header key={location.pathname} />
+    <Header />
     <main ref={main} id="content" tabIndex={-1}><Outlet /></main>
     <Footer />
   </>;
