@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 — 2026-12-22
+
+- Adjusted homepage layout, heading scale, navigation surface, carousel framing and shortcut grid for a compact editorial presentation.
+- Preserved existing content, routes, assets and scroll reveal behavior.
+- Build and visual validation pending.
+
+
 ## 0.1.3 — 2026-12-22
 
 - Added progressive scroll entrance animations across public content sections using native IntersectionObserver.

@@ -15,10 +15,10 @@ const shortcuts = [
 export function Home() {
   return <>
     <section className="home-hero text-white">
-      <div className="container-site grid items-center gap-10 py-12 lg:grid-cols-[1fr_1.12fr] lg:gap-12 lg:py-20">
-        <div className="min-w-0">
+      <div className="container-site editorial-hero-grid">
+        <div className="min-w-0 editorial-hero-copy">
           <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-sage"><span className="h-px w-8 bg-gold" /> Informasi organisasi</div>
-          <h1 className="font-display text-[clamp(2.7rem,5.4vw,5.1rem)] font-bold leading-[1.07] tracking-[-.055em]">{branding.organizationName}</h1>
+          <h1 className="font-display editorial-title">{branding.organizationName}</h1>
           <p className="mt-6 max-w-[470px] text-base leading-8 text-white/80">Akses informasi organisasi, program, kegiatan, dan dokumen publik dalam satu tempat.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/profil" className="hero-primary">Profil Organisasi <ArrowUpRight size={17} /></Link>
@@ -28,8 +28,8 @@ export function Home() {
         <BannerSlider />
       </div>
     </section>
-    <section className="container-site relative z-10 -mt-4">
-      <nav aria-label="Akses cepat" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="container-site relative z-10 editorial-shortcuts">
+      <nav aria-label="Akses cepat" className="editorial-shortcut-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {shortcuts.map(item => <Link className="gloss-card group flex items-center gap-3 p-5" key={item.to} to={item.to}>
           <span className="gloss-icon"><item.icon size={22} strokeWidth={1.7} /></span>
           <span className="min-w-0"><span className="block text-sm font-bold">{item.title}</span><span className="mt-1 block text-xs leading-5 text-muted">{item.text}</span></span>
