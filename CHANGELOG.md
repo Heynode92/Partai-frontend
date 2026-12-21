@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.9 — 2026-12-22
+
+- Replaced the dark sitemap block with a light four-column footer for the site identity, organization links, public resources, and central secretariat contacts.
+- Reused the KPU-listed address, email, and telephone across the footer and contact page; kept the existing site-status notice and routes.
+- Adjusted the mobile layout and reserved clearance for the support launcher. Passed typecheck, production build, and Chromium checks at eight viewport widths.
+
 ## 0.2.8 — 2026-12-22
 
 - Added a branded welcome screen with a conversation entry point and direct links for contacts, public feedback, and documents.

@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { branding } from '../lib/branding';
 import { groups } from '../data/navigation';
+import { SiteFooter } from './SiteFooter';
 import { SupportWidget } from './SupportWidget';
 
 function Brand({ masthead = false }: { masthead?: boolean }) {
@@ -11,15 +12,6 @@ function Brand({ masthead = false }: { masthead?: boolean }) {
     <img src={branding.logo} alt="" width="46" height="56" />
     <span>{masthead && <strong>{branding.name}</strong>}{branding.tagline}</span>
   </Link>;
-}
-
-function Directory() {
-  return <div className="directory">
-    {groups.map(group => <div key={group.title}>
-      <h2>{group.title}</h2>
-      {group.links.map(([label, path]) => <NavLink key={path} to={path}>{label}</NavLink>)}
-    </div>)}
-  </div>;
 }
 
 const navigationIcons: Record<string, LucideIcon> = {
@@ -150,19 +142,6 @@ function Header() {
   </header>;
 }
 
-function Footer() {
-  return <footer>
-    <div className="wrap">
-      <div className="footer-grid">
-        <div><Brand /><p>Portal informasi organisasi, kegiatan, dan dokumen publik.</p></div>
-        <nav aria-label="Peta situs"><Directory /></nav>
-      </div>
-      <div className="credits"><span>© {new Date().getFullYear()} {branding.organizationName}</span>
-        <span>Situs ini belum diverifikasi sebagai situs resmi organisasi.</span></div>
-    </div>
-  </footer>;
-}
-
 export function Layout() {
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -196,7 +175,7 @@ export function Layout() {
     <a href="#content" className="skip" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Langsung ke konten</a>
     <Header />
     <main ref={main} id="content" tabIndex={-1}><Outlet /></main>
-    <Footer />
+    <SiteFooter />
     <SupportWidget key={location.key} />
   </>;
 }

@@ -10,6 +10,13 @@ export const sources = {
   manifesto: "https://pkb.id/files/download/buku-manifesto.pdf"
 };
 
+export const secretariat = {
+  address: "Jalan Raden Saleh No. 9, Kenari, Senen, Jakarta Pusat.",
+  email: "dpp@pkb.id",
+  phone: "(021) 3145328",
+  phoneUri: "+62213145328"
+} as const;
+
 export const publications = {
   profile: {
     tag: "SEJARAH",
@@ -183,13 +190,13 @@ export const publications = {
     entries: [
       {
         title: "Alamat",
-        body: "Jalan Raden Saleh No. 9, Kenari, Senen, Jakarta Pusat.",
+        body: secretariat.address,
         url: sources.commission,
         label: "Verifikasi alamat"
       },
       {
         title: "Kontak publik",
-        body: "Email: dpp@pkb.id. Telepon: (021) 3145328.",
+        body: `Email: ${secretariat.email}. Telepon: ${secretariat.phone}.`,
         url: sources.commission,
         label: "Verifikasi kontak"
       }

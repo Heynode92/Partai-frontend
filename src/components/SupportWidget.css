@@ -242,8 +242,3 @@
   .support-turn { animation: support-message-enter .22s ease-out both; }
   @keyframes support-message-enter { from { opacity: 0; transform: translateY(4px); } }
 }
-
-/* Keep footer links and credits clear of the fixed launcher at the end of the page. */
-@media (max-width: 1380px) {
-  footer .credits { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-}
