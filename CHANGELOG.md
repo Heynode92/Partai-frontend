@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8 — 2026-12-22
+
+- Added a branded welcome screen with a conversation entry point and direct links for contacts, public feedback, and documents.
+- Hide the floating launcher while the help panel is open. Keep one close control, Escape dismissal, and focus restoration to the launcher.
+- Kept guided chat local and tested welcome, chat, dismissal, and navigation at five Chromium viewport sizes. Typecheck and production build passed.
+
 ## 0.2.7 — 2026-12-22
 
 - Redesigned the help popover as a guided chat window with a dedicated header, a scrollable transcript, and quick replies.
