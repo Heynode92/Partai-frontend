@@ -42,6 +42,8 @@ function MobileLink({ label, path }: { label: string; path: string }) {
 
 function Header() {
   const [open, setOpen] = useState('');
+  const [docked, setDocked] = useState(false);
+  const identity = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
   const drawer = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
@@ -51,12 +53,23 @@ function Header() {
       if (!header.current?.contains(event.target as Node)) setOpen('');
     };
     const desktop = matchMedia('(min-width: 1040px)');
-    const reset = () => { drawer.current?.close(); setOpen(''); };
+    let identityHeight = 0;
+    const updateDock = () => setDocked(identityHeight > 0 && window.scrollY >= identityHeight);
+    const measureIdentity = () => {
+      identityHeight = desktop.matches ? (identity.current?.offsetHeight ?? 0) : 0;
+      updateDock();
+    };
+    const reset = () => { drawer.current?.close(); setOpen(''); measureIdentity(); };
+    measureIdentity();
     desktop.addEventListener('change', reset);
+    window.addEventListener('scroll', updateDock, { passive: true });
+    window.addEventListener('resize', measureIdentity);
     document.addEventListener('pointerdown', dismiss);
     document.addEventListener('focusin', dismiss);
     return () => {
       desktop.removeEventListener('change', reset);
+      window.removeEventListener('scroll', updateDock);
+      window.removeEventListener('resize', measureIdentity);
       document.removeEventListener('pointerdown', dismiss);
       document.removeEventListener('focusin', dismiss);
     };
@@ -89,11 +102,17 @@ function Header() {
     </div>;
   }
 
-  return <header className="site-header" ref={header} onClick={event => {
+  return <header className="site-header" data-docked={docked} ref={header} onClick={event => {
     if ((event.target as Element).closest('a')) { setOpen(''); drawer.current?.close(); }
   }}>
-    <div className="wrap masthead site-identity">
-      <Brand masthead />
+    <div className="site-identity" ref={identity}>
+      <div className="wrap masthead site-identity-inner">
+        <Brand masthead />
+        <div className="site-identity-utilities">
+          <span>Portal informasi publik</span>
+          <Link to="/kontak"><Mail size={16} aria-hidden="true" /> Kontak sekretariat</Link>
+        </div>
+      </div>
     </div>
     <div className="wrap masthead site-masthead">
       <div className="compact-identity"><Brand masthead /></div>

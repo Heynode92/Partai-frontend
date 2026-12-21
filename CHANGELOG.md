@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.10 — 2026-12-22
+
+- Redesigned the expanded desktop header with a full-width emerald masthead, a public contact shortcut, and an ivory navigation row.
+- Preserve the existing floating glass dock once the masthead scrolls out of view. Mobile navigation and its layout are unchanged.
+- Passed typecheck, production build, and Chromium checks at eight viewport widths for both header states, navigation, and layout overflow.
+
 ## 0.2.9 — 2026-12-22
 
 - Replaced the dark sitemap block with a light four-column footer for the site identity, organization links, public resources, and central secretariat contacts.
