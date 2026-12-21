@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7 — 2026-12-22
+
+- Redesigned the help popover as a guided chat window with a dedicated header, a scrollable transcript, and quick replies.
+- Provide local responses for secretariat contacts, public feedback, and document navigation without collecting messages or implying a live operator is available.
+- Passed typecheck, production build, and Chromium tests at five viewport sizes covering quick replies, dismissal, focus, and navigation.
+
 ## 0.2.6 — 2026-12-22
 
 - Added a floating help launcher with links to the existing secretariat and public feedback pages. The panel does not collect messages or imply live chat is staffed.
