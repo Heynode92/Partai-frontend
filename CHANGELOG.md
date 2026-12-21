@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-12-22
+
+- Replaced the dark header with a compact ivory editorial masthead, centered desktop navigation, a serif wordmark, and a quieter emerald document shortcut.
+- Refined desktop menus and active indicators while preserving all links, keyboard dismissal, and the existing mobile drawer.
+- Passed typecheck and production build. Verified sticky behavior, navigation, and no horizontal overflow at seven Chromium viewport widths (320–1892 px).
+
 ## 0.2.3 — 2026-12-22
 
 - Expanded the people directory to five sourced profiles with individual detail pages.

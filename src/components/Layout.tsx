@@ -86,8 +86,9 @@ function Header() {
       }
     }}>
       <button aria-expanded={expanded} onClick={() => setOpen(expanded ? '' : group.title)}
-        className={group.links.some(([, path]) => path !== "/program" && pathname.startsWith(path)) ? 'current' : ''}>
-        {group.title}<ChevronDown size={15} />
+        className={group.links.some(([, path]) => path !== '/program' &&
+          (pathname === path || pathname.startsWith(path + '/'))) ? 'current' : ''}>
+        {group.title}<ChevronDown size={14} aria-hidden="true" />
       </button>
       {expanded && <div className="flyout">
         {group.links.map(([label, path]) => <NavLink key={path} to={path}>{label}</NavLink>)}
@@ -95,19 +96,23 @@ function Header() {
     </div>;
   }
 
-  return <header ref={header} onClick={event => {
+  return <header className="site-header" ref={header} onClick={event => {
     if ((event.target as Element).closest('a')) { setOpen(''); drawer.current?.close(); }
   }}>
-    <div className="wrap masthead">
+    <div className="wrap masthead site-masthead">
       <Brand masthead />
       <nav className="desktop" aria-label="Navigasi utama">
-        <NavLink to="/">Beranda</NavLink>
+        <NavLink to="/" end>Beranda</NavLink>
         {dropdown(0)}
         <NavLink to="/program">Program</NavLink>
         {dropdown(1)}
         {dropdown(2)}
       </nav>
-      <Link className="button archive" to="/dokumen"><Files size={17} /> Pusat Dokumen</Link>
+      <NavLink className="button archive" to="/dokumen">
+        <Files size={16} aria-hidden="true" />
+        <span>Pusat Dokumen</span>
+        <ChevronRight size={14} aria-hidden="true" />
+      </NavLink>
       <button className="mobile-toggle" aria-label="Buka navigasi" aria-haspopup="dialog" aria-controls="mobile-navigation"
         onClick={() => drawer.current?.showModal()}><Menu /></button>
     </div>
