@@ -60,3 +60,9 @@ button { cursor: pointer; }
 @media (min-width: 768px) { .container-site { width: min(calc(100% - 80px), 1240px); } .section-pad { padding-block: 92px; } }
 @media (max-width: 380px) { .banner-button { width: 32px; height: 32px; } .banner-controls { gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Editorial surfaces */
+.source-link{display:inline-flex;margin-top:1.5rem;font-size:.85rem;font-weight:700;color:var(--color-olive);text-decoration:underline;text-underline-offset:4px}
+.page-hero{background:radial-gradient(ellipse at 90% 0%,#d4eadb,transparent 65%),linear-gradient(115deg,#fff,#edf5ef);position:relative;border-bottom:2px solid #c6a95c}
+.gloss-card{border-radius:8px;background:linear-gradient(155deg,#fff 35%,#f1f7f3);box-shadow:0 12px 36px rgb(15 55 35 / .065),inset 0 1px white}
+.home-hero{border-bottom:2px solid #c6a95c}

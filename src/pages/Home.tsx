@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Compass, FileCheck2, ShieldCheck, CalendarDays, MessageSquareText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { programs } from '../data/content';
-import { EmptyState, SectionHeading } from '../components/UI';
+import { SectionHeading } from '../components/UI';
 import { branding } from '../lib/branding';
 import { BannerSlider } from '../components/BannerSlider';
 
@@ -39,7 +39,7 @@ export function Home() {
     </section>
     <section className="section-pad">
       <div className="container-site">
-        <SectionHeading eyebrow="PROGRAM & KEBIJAKAN" title="Bidang program." description="Contoh kategori program; informasi kebijakan resmi belum dipublikasikan." action="Semua program" to="/program" />
+        <SectionHeading eyebrow="PROGRAM & KEBIJAKAN" title="Bidang program." description="Kategori informasi kebijakan; bukan daftar program resmi." action="Semua program" to="/program" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map(p => <Link key={p.slug} to={`/program/${p.slug}`} className="gloss-card group flex min-h-56 flex-col p-7">
             <div className="flex items-center justify-between"><span className="gloss-icon"><p.icon size={24} strokeWidth={1.6} /></span><ArrowUpRight size={19} className="text-olive transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div>
@@ -52,7 +52,7 @@ export function Home() {
     <section className="section-pad bg-mist">
       <div className="container-site">
         <SectionHeading eyebrow="BERITA & PUBLIKASI" title="Kabar terbaru." action="Lihat berita" to="/berita" />
-        <EmptyState title="Belum ada berita yang dipublikasikan" description="Berita dan kegiatan akan tersedia setelah diterbitkan." />
+        <div className="grid gap-5 md:grid-cols-2"><article className="gloss-card p-7"><h2 className="font-display text-2xl font-bold">Publikasi PKB</h2><p className="mt-4 text-sm leading-7 text-muted">Informasi dan berita organisasi.</p><a className="source-link" href="https://pkb.id/" target="_blank" rel="noopener noreferrer">Situs PKB ↗</a></article><article className="gloss-card p-7"><h2 className="font-display text-2xl font-bold">Data kepemiluan</h2><p className="mt-4 text-sm leading-7 text-muted">Dokumen dan profil partai.</p><a className="source-link" href="https://infopemilu.kpu.go.id/Pemilu/2024/Detail_parpol/detail_parpol/8" target="_blank" rel="noopener noreferrer">Portal KPU ↗</a></article></div>
       </div>
     </section>
     <section className="section-pad">

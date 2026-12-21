@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-22
+
+- Added sourced institutional information, historical leadership records, public documents and official publication links.
+- Refined editorial surfaces and source links.
+- Build and browser validation pending; no backend or live news integration.
+
+
 ## 0.1.1 — 2026-12-22
 
 ### Changed
