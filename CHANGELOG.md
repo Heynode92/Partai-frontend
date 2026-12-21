@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-12-22
+
+- Expanded the people directory to five sourced profiles with individual detail pages.
+- Preserved the three dated KPU officer records on the organization page and distinguished historical and public roles from that roster.
+- Passed typecheck, production build, and route rendering checks for the directory, five details, and missing-profile state.
+
 ## 0.2.2 — 2026-12-22
 
 - Redesigned mobile navigation as a right-side drawer with 320 ms entry and exit transitions, a blurred backdrop, active route indicators, grouped icon links and a pinned document shortcut.

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { EmptyState, Page, Publication, Sources, Topics } from '../components/UI';
 import { programs } from '../data/content';
+import { officerRecordDate, people } from '../data/people';
 import { publications, sources } from '../data/publications';
 
 export const Profile = () => <Publication data={publications.profile} />;
@@ -34,39 +35,42 @@ export function ProgramDetail() {
   </Page>;
 }
 
-const officers = [
-  { slug: 'muhaimin-iskandar', name: 'Abdul Muhaimin Iskandar', role: 'Ketua' },
-  { slug: 'hasanuddin-wahid', name: 'Muh. Hassanudin Wahid', role: 'Sekretaris' },
-  { slug: 'bambang-susanto', name: 'Bambang Susanto', role: 'Bendahara' },
-];
-const recordDate = 'Berdasarkan keputusan 26 Agustus 2024 yang tercatat di KPU. Jabatan saat ini dapat berbeda.';
-
-function Officers() {
-  return <div className="rows">{officers.map(person =>
+function PersonLinks({ rosterOnly = false }: { rosterOnly?: boolean }) {
+  const entries = rosterOnly ? people.filter(person => person.officerRole) : people;
+  return <div className="rows">{entries.map(person =>
     <Link key={person.slug} to={'/tokoh/' + person.slug}>
-      <span><small>{person.role}</small>{person.name}</span><ArrowRight size={18} />
+      <span><small>{rosterOnly ? person.officerRole : person.role}</small>{person.name}</span>
+      <ArrowRight size={18} aria-hidden="true" />
     </Link>)}</div>;
 }
 
 export function Structure() {
-  return <Page tag="Kepengurusan" title="Struktur organisasi" description={recordDate}>
-    <Officers />
+  return <Page tag="Kepengurusan" title="Struktur organisasi" description={officerRecordDate}>
+    <PersonLinks rosterOnly />
     <Sources entries={[{ title: 'Kepengurusan daerah', body: 'Data pengurus provinsi dan kabupaten/kota tersedia di portal KPU.',
       url: sources.commission, label: 'Direktori KPU' }]} />
   </Page>;
 }
 
 export function People() {
-  return <Page tag="Organisasi" title="Profil pengurus" description={recordDate}><Officers /></Page>;
+  return <Page tag="Organisasi" title="Profil tokoh"
+    description="Tokoh pendirian, figur publik, dan pengurus yang tercatat dalam dokumen PKB, DPR RI, dan KPU.">
+    <PersonLinks />
+  </Page>;
 }
 
 export function PersonDetail() {
   const { slug } = useParams();
-  const person = officers.find(item => item.slug === slug);
+  const person = people.find(item => item.slug === slug);
   if (!person) return <NotFound />;
-  return <Page tag="Pengurus" title={person.name} description={person.role}>
-    <Sources entries={[{ title: 'Catatan kepengurusan', body: recordDate, url: sources.commission, label: 'Data KPU' }]} />
-    <Link to="/tokoh" className="inline-action">Semua pengurus <ArrowRight size={16} /></Link>
+  return <Page tag="Profil tokoh" title={person.name} description={person.role}>
+    <Sources entries={[{
+      title: 'Ringkasan profil',
+      body: person.officerRole ? person.summary + ' Jabatan saat ini dapat berbeda.' : person.summary,
+      url: person.sourceUrl,
+      label: person.sourceLabel,
+    }]} />
+    <Link to="/tokoh" className="inline-action">Semua tokoh <ArrowRight size={16} aria-hidden="true" /></Link>
   </Page>;
 }
 
