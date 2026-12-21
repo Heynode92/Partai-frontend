@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@theme{--font-sans:'DM Sans',system-ui,sans-serif;--font-display:'Manrope',system-ui,sans-serif;--color-paper:#fdfcf8;--color-mist:#f1f3ec;--color-forest:#0d282c;--color-ink:#183135;--color-muted:#6b7a78;--color-olive:#6d8064;--color-sage:#bed1a4;--color-gold:#c4a65e;--color-border:#dfe4da}
+:root{font-family:var(--font-sans);color:var(--color-ink);background:var(--color-paper);font-synthesis:none;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,a{outline-offset:4px}a{text-decoration:none}button{cursor:pointer}::selection{background:#bed1a4;color:#0d282c}
+@layer components{
+.container-site{width:min(calc(100% - 40px),1240px);margin-inline:auto}
+.section-pad{padding-block:80px}
+.button-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--color-forest);padding:14px 19px;color:#fff;font-size:12px;font-weight:700;transition:background-color .2s}
+.button-primary:hover{background:#284c48}
+.button-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--color-border);padding:13px 18px;font-size:12px;font-weight:700;transition:background-color .2s}
+.button-outline:hover{background:var(--color-mist)}
+.nav-link{position:relative;padding-block:12px;font-size:12px;font-weight:700;color:#51615f;white-space:nowrap;transition:color .2s}
+.nav-link:hover{color:var(--color-forest)}.nav-link::after{position:absolute;right:0;bottom:3px;left:0;height:2px;transform:scaleX(0);background:var(--color-olive);transition:transform .2s;content:''}.nav-link:hover::after{transform:scaleX(1)}
+}
+@media(min-width:768px){.container-site{width:min(calc(100% - 80px),1240px)}.section-pad{padding-block:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
