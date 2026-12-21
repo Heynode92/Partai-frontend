@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { Files, ChevronDown, Menu, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { branding } from '../lib/branding';
 import { groups } from '../data/navigation';
 
-function Brand() {
+function Brand({ masthead = false }: { masthead?: boolean }) {
   return <Link to="/" className="brand" aria-label={branding.name + ', beranda'}>
     <img src={branding.logo} alt="" width="46" height="56" />
-    <span>{branding.tagline}</span>
+    <span>{masthead && <strong>{branding.name}</strong>}{branding.tagline}</span>
   </Link>;
 }
 
@@ -67,7 +67,7 @@ function Header() {
     if ((event.target as Element).closest('a')) { setOpen(''); drawer.current?.close(); }
   }}>
     <div className="wrap masthead">
-      <Brand />
+      <Brand masthead />
       <nav className="desktop" aria-label="Navigasi utama">
         <NavLink to="/">Beranda</NavLink>
         {dropdown(0)}
@@ -75,12 +75,12 @@ function Header() {
         {dropdown(1)}
         {dropdown(2)}
       </nav>
-      <Link className="button archive" to="/dokumen">Pusat Dokumen <ArrowUpRight size={17} /></Link>
+      <Link className="button archive" to="/dokumen"><Files size={17} /> Pusat Dokumen</Link>
       <button className="mobile-toggle" aria-label="Buka navigasi" aria-haspopup="dialog"
         onClick={() => drawer.current?.showModal()}><Menu /></button>
     </div>
     <dialog ref={drawer} aria-label="Navigasi seluler">
-      <div className="masthead"><Brand /><button aria-label="Tutup navigasi" onClick={() => drawer.current?.close()}><X /></button></div>
+      <div className="masthead"><Brand masthead /><button aria-label="Tutup navigasi" onClick={() => drawer.current?.close()}><X /></button></div>
       <nav><NavLink to="/">Beranda</NavLink><Directory /></nav>
     </dialog>
   </header>;

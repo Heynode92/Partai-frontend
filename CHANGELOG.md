@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-22
+
+- Reworked the sticky masthead and mobile drawer with a larger crest, stacked branding, emerald surface, active navigation indicators and a compact document shortcut.
+- Verified typecheck, production build, desktop dropdown and mobile drawer. Checked 18 route cases at five widths for image loading, headings and horizontal overflow.
+
 ## 0.2.0 — 2026-12-22
 
 - Replaced the compact homepage overrides with an ivory editorial cover, integrated photo controls, a quick navigation strip and responsive program and publication sections.

@@ -38,24 +38,67 @@ svg { flex-shrink: 0; }
 a:hover svg:last-child { transform: translateX(3px); }
 
 /* Site navigation */
-header { position: sticky; top: 0; z-index: 10; background: #fffffff2; backdrop-filter: blur(16px); border-bottom: 1px solid var(--color-line); }
-.masthead { min-height: 86px; justify-content: space-between; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: white;
+  background: linear-gradient(110deg, #043d32f7, #00543ff5 60%, #053e33f7);
+  backdrop-filter: blur(18px);
+  border-bottom: 2px solid #d1b77c;
+  box-shadow: 0 4px 18px #073d3214;
+}
+.masthead { min-height: 82px; justify-content: space-between; }
 .brand { font: bold 1.12rem/1.08 var(--font-display); letter-spacing: -.025em; }
 .brand span { max-width: 158px; text-wrap: balance; }
 .brand img { width: 46px; height: 56px; object-fit: contain; }
-.desktop { gap: clamp(18px, 2.2vw, 38px); font-size: .92rem; font-weight: 600; }
-.desktop > a, .dropdown button { padding: 13px 0; gap: 5px; border-bottom: 2px solid transparent; }
-.desktop > a.active, .desktop > a:hover, .dropdown button:is(.current, :hover, [aria-expanded=true]) { border-color: #b49551; color: var(--color-emerald); }
-.dropdown { position: relative; }
+.masthead .brand { gap: 13px; font: 500 .78rem/1.35 'Segoe UI', Arial, sans-serif; letter-spacing: .015em; }
+.masthead .brand span { max-width: 220px; overflow-wrap: anywhere; }
+.masthead .brand strong { display: block; font-size: 1.62rem; line-height: 1; letter-spacing: .035em; margin-bottom: 4px; }
+/* The square logo includes transparent margins around the vertical crest. */
+.masthead .brand img { width: 44px; height: 54px; object-fit: cover; border-radius: 4px; background: white; }
+.desktop { align-self: stretch; gap: clamp(18px, 2vw, 34px); font-size: .92rem; font-weight: 600; }
+.desktop > a, .dropdown button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+  color: #edf6f1;
+  white-space: nowrap;
+}
+.desktop > a::after, .dropdown button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.desktop > a:is(.active, :hover), .dropdown button:is(.current, :hover, [aria-expanded=true]) { color: var(--color-gold); }
+.desktop > a:is(.active, :hover)::after, .dropdown button:is(.current, :hover, [aria-expanded=true])::after { transform: scaleX(1); }
+.dropdown { position: relative; height: 100%; }
 .dropdown button[aria-expanded=true] svg { transform: rotate(180deg); }
-.flyout { position: absolute; top: calc(100% + 8px); left: -16px; padding: 8px; width: 235px; background: white; border: 1px solid var(--color-line); box-shadow: 0 12px 32px #04281b17; border-radius: 6px; }
+.flyout { position: absolute; top: calc(100% - 4px); left: -16px; padding: 8px; width: 235px; background: white; color: var(--color-ink); border: 1px solid var(--color-line); box-shadow: 0 12px 32px #04281b24; border-radius: 6px; }
 .flyout a, aside a { display: block; padding: 12px; }
 .flyout a:is(:hover, .active), aside a:hover { background: #eef5ef; }
+.masthead .archive {
+  color: var(--color-ink);
+  background: linear-gradient(#f9e9bf, var(--color-gold));
+  padding: 10px 16px;
+  gap: 9px;
+  font-size: .86rem;
+  white-space: nowrap;
+  border: 1px solid #ffeac0;
+}
+.masthead .archive:hover { background: #fff3d4; }
+.mobile-toggle, dialog button { border: 1px solid #ffffff50; border-radius: 6px; flex-shrink: 0; }
 .mobile-toggle { display: none; }
-dialog { margin-left: auto; width: min(100%, 430px); max-width: 100%; max-height: 100dvh; height: 100dvh; padding: 0 24px 32px; color: inherit; }
+dialog { margin-left: auto; width: min(100%, 430px); max-width: 100%; max-height: 100dvh; height: 100dvh; padding: 0 24px 32px; color: var(--color-ink); }
 dialog::backdrop { background: #042e26a8; }
 body:has(dialog[open]) { overflow: hidden; }
-dialog .masthead { border-bottom: 1px solid var(--color-line); margin-bottom: 18px; }
+dialog .masthead { padding-inline: 18px; margin: 0 -24px 18px; background: var(--color-ink); color: white; border-bottom: 2px solid var(--color-gold); }
 dialog .active { text-decoration: underline; text-underline-offset: 4px; }
 dialog .directory { grid-template-columns: 1fr; margin-top: 24px; gap: 22px; }
 dialog .directory h2 { color: var(--color-emerald); margin-bottom: 6px; }
@@ -160,6 +203,9 @@ aside a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .wrap { width: 89%; }
   .masthead { min-height: 70px; }
+  .masthead .brand { font-size: .7rem; gap: 10px; }
+  .masthead .brand strong { font-size: 1.35rem; }
+  .masthead .brand img { width: 37px; height: 46px; }
   .brand { font-size: 1rem; gap: 9px; }
   .brand img { width: 38px; height: 46px; }
   .brand span { max-width: 145px; }
