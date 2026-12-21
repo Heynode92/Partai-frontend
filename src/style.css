@@ -22,7 +22,7 @@ button, summary { cursor: pointer; }
 button, a, summary { transition: color .2s, background-color .2s, border-color .2s; }
 svg { flex-shrink: 0; }
 :where(a, button, summary):focus-visible { outline: 3px solid #c58924; outline-offset: 3px; box-shadow: 0 0 0 3px white; }
-:where(a, button, summary) { scroll-margin-top: 110px; }
+:where(a, button, summary) { scroll-margin-top: 160px; }
 .skip { position: fixed; z-index: 50; top: -90px; padding: 12px; background: white; }
 .skip:focus { top: 6px; left: 8px; }
 .button, .inline-action, .actions, .brand, .masthead, .desktop, .dropdown button, .controls, .crumb, .section-heading, .credits {
@@ -42,11 +42,9 @@ a:hover svg:last-child { transform: translateX(3px); }
   position: sticky;
   top: 0;
   z-index: 10;
+  padding-block: 8px;
   color: var(--color-ink);
-  background: #fffef8;
-  border-top: 3px solid var(--color-ink);
-  border-bottom: 1px solid #ddd9c9;
-  box-shadow: 0 5px 20px #073d3209;
+  background: linear-gradient(180deg, #f7f5e9ad, #faf9f200);
 }
 .masthead { min-height: 82px; justify-content: space-between; }
 .brand { font: bold 1.12rem/1.08 var(--font-display); letter-spacing: -.025em; }
@@ -57,77 +55,106 @@ a:hover svg:last-child { transform: translateX(3px); }
 .masthead .brand strong { display: block; font-size: 1.62rem; line-height: 1; letter-spacing: .035em; margin-bottom: 4px; }
 /* The square logo includes transparent margins around the vertical crest. */
 .masthead .brand img { width: 44px; height: 54px; object-fit: cover; border-radius: 4px; background: white; }
-/* The public header follows the editorial palette; the drawer keeps its emerald masthead. */
-.site-masthead { gap: clamp(16px, 2vw, 32px); min-height: 76px; }
-.site-masthead .brand { color: var(--color-ink); min-width: 0; }
-.site-masthead .brand strong {
-  font: 700 clamp(1.65rem, 2.2vw, 2.05rem)/.95 var(--font-display);
+.site-identity { display: none; }
+.site-identity .brand strong, .compact-identity .brand strong {
+  font: 700 1.9rem/.95 var(--font-display);
   letter-spacing: -.045em;
   margin-bottom: 5px;
 }
-.site-masthead .brand span { color: #35564b; font-weight: 600; }
-.site-masthead .brand img {
-  flex: 0 0 auto;
-  width: 40px;
-  height: 50px;
-  border: 1px solid #dedac9;
-  border-radius: 4px;
+.site-identity .brand span, .compact-identity .brand span { color: #35564b; font-weight: 600; }
+.site-identity .brand img, .compact-identity .brand img {
+  flex: none;
+  border: 1px solid #d8d9c8;
+  box-shadow: 0 2px 5px #073d3215;
 }
-.desktop { align-self: stretch; justify-content: center; gap: clamp(13px, 2vw, 30px); font-size: .9rem; font-weight: 600; }
+.compact-identity { min-width: 0; }
+.site-masthead {
+  --glass-fill: #e8eee5;
+  --glass-layer: linear-gradient(122deg, #ffffffd9, #e6f0df8c 40%, #fffae2a1);
+  --glass-filter: blur(22px) saturate(155%);
+  --glass-border: #ffffffec;
+  gap: 12px;
+  min-height: 62px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-layer), var(--glass-fill);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #063e3212, 0 0 0 1px #163f3122, 0 9px 24px #173f311c;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-masthead {
+    background: var(--glass-layer);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-masthead { --glass-filter: none; background: var(--glass-layer), var(--glass-fill); }
+}
+.desktop { gap: clamp(5px, 1vw, 15px); font-size: .9rem; font-weight: 600; }
 .desktop > a, .dropdown button {
   display: flex;
   position: relative;
   align-items: center;
-  height: 100%;
+  min-height: 44px;
+  padding: 0 13px;
   gap: 6px;
-  color: #304e45;
+  color: #23483c;
+  border: 1px solid transparent;
+  border-radius: 10px;
   white-space: nowrap;
 }
-.desktop > a::after, .dropdown button::after {
+.desktop > a:hover, .dropdown button:is(:hover, [aria-expanded=true]) {
+  background: #ffffff94;
+  border-color: #ffffffa8;
+}
+.desktop > a.active, .dropdown button.current {
+  color: #083e2f;
+  background: #ffffffbd;
+  border-color: #ffffffef;
+  box-shadow: inset 0 -1px 0 #073d3215, 0 2px 6px #073d3212;
+}
+.desktop > a.active::after, .dropdown button.current::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
+  inset: auto calc(50% - 7px) 2px;
   height: 2px;
-  background: #a37a31;
-  transform: scaleX(0);
-  transition: transform .2s ease;
+  border-radius: 2px;
+  background: #9d752d;
 }
-.desktop > a:is(.active, :hover), .dropdown button:is(.current, :hover, [aria-expanded=true]) { color: var(--color-emerald); }
-.desktop > a:is(.active, :hover)::after, .dropdown button:is(.current, :hover, [aria-expanded=true])::after { transform: scaleX(1); }
-.dropdown { position: relative; height: 100%; }
+.dropdown { position: relative; }
 .dropdown button[aria-expanded=true] svg { transform: rotate(180deg); }
 .flyout {
   position: absolute;
-  top: calc(100% + 1px);
-  left: -14px;
+  top: calc(100% + 9px);
+  left: 0;
   padding: 6px;
-  min-width: 220px;
-  background: #fffef9;
-  border: 1px solid #ddd9c9;
-  border-top: 2px solid #b18a44;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 16px 32px #073d321c;
+  min-width: 228px;
+  background: #fffef8;
+  border: 1px solid #e0e5d6;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #fff, 0 16px 36px #073d322b;
 }
 .flyout a, aside a { display: block; padding: 12px; }
-.flyout a { border-radius: 4px; }
+.flyout a { border-radius: 6px; }
 .flyout a:is(:hover, .active), aside a:hover { background: #eef5ef; }
 .site-masthead .archive {
-  justify-self: end;
   flex-shrink: 0;
   padding: 0 13px;
   gap: 9px;
   color: #fffef8;
-  background: var(--color-ink);
-  border: 1px solid var(--color-ink);
-  box-shadow: none;
+  background: linear-gradient(155deg, #216550, #083d32);
+  border: 1px solid #154e3e;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #ffffff46, 0 3px 9px #073d3229;
   font-size: .84rem;
   white-space: nowrap;
 }
 .site-masthead .archive > svg:last-child { color: var(--color-gold); }
 .site-masthead .archive:is(:hover, .active) { background: var(--color-emerald); }
 .mobile-toggle, dialog button { border: 1px solid #ffffff50; border-radius: 6px; flex-shrink: 0; }
-.mobile-toggle { display: none; border-color: #dedac9; background: #fffef8; }
-.mobile-toggle:hover { background: #edf3ed; }
+.mobile-toggle { display: none; border-color: #fff; border-radius: 12px; background: #ffffffa6; box-shadow: 0 2px 6px #073d3215; }
+.mobile-toggle:hover { background: #fff; }
 /* Native modal keeps keyboard focus and background interaction contained. */
 .mobile-drawer {
   --drawer-duration: 320ms;
@@ -333,7 +360,19 @@ aside a:hover { text-decoration: underline; }
 .credits { padding-block: 24px; font-size: .8rem; border-top: 1px solid #ffffff35; color: #cbddd4; }
 
 @media (min-width: 1040px) {
-  .site-masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .site-header { --identity-height: 76px; top: calc(-1 * var(--identity-height)); }
+  .site-header:has(.site-identity :focus-visible) { top: 0; }
+  .site-identity, .site-masthead { width: min(92%, 890px); }
+  .site-identity { display: flex; min-height: var(--identity-height); height: var(--identity-height); justify-content: center; gap: 26px; }
+  .site-identity::before, .site-identity::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #a582454d);
+  }
+  .site-identity::after { transform: scaleX(-1); }
+  .site-masthead { padding-left: 9px; }
+  .compact-identity { display: none; }
 }
 @media (max-width: 1160px) {
   .wrap { width: 92%; }
@@ -356,11 +395,12 @@ aside a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .wrap { width: 89%; }
   .masthead { min-height: 70px; }
-  .site-masthead .brand strong { font-size: 1.55rem; }
-  .site-masthead .brand img { width: 36px; height: 44px; }
+  .site-masthead { min-height: 62px; }
   .masthead .brand { font-size: .7rem; gap: 10px; }
   .masthead .brand strong { font-size: 1.35rem; }
   .masthead .brand img { width: 37px; height: 46px; }
+  .compact-identity .brand strong { font-size: 1.5rem; }
+  .compact-identity .brand img { width: 34px; height: 42px; }
   .brand { font-size: 1rem; gap: 9px; }
   .brand img { width: 38px; height: 46px; }
   .brand span { max-width: 145px; }

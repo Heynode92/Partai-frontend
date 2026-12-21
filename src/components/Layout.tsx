@@ -99,8 +99,11 @@ function Header() {
   return <header className="site-header" ref={header} onClick={event => {
     if ((event.target as Element).closest('a')) { setOpen(''); drawer.current?.close(); }
   }}>
-    <div className="wrap masthead site-masthead">
+    <div className="wrap masthead site-identity">
       <Brand masthead />
+    </div>
+    <div className="wrap masthead site-masthead">
+      <div className="compact-identity"><Brand masthead /></div>
       <nav className="desktop" aria-label="Navigasi utama">
         <NavLink to="/" end>Beranda</NavLink>
         {dropdown(0)}

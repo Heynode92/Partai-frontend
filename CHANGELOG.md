@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5 — 2026-12-22
+
+- Split the desktop header into a dedicated identity row and a floating glass navigation dock. Keep only the dock pinned as the visitor scrolls.
+- Use a compact glass bar on smaller screens without changing drawer navigation, route behavior, or keyboard dismissal.
+- Add a solid surface fallback for unsupported backdrop filters and reduced-transparency preferences.
+- Passed typecheck, production build, and Chromium checks at seven widths for navigation, sticky behavior, and overflow. Verified the reduced-transparency override.
+
 ## 0.2.4 — 2026-12-22
 
 - Replaced the dark header with a compact ivory editorial masthead, centered desktop navigation, a serif wordmark, and a quieter emerald document shortcut.
