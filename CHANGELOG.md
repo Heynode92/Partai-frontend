@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-22
+
+- Replaced the compact homepage overrides with an ivory editorial cover, integrated photo controls, a quick navigation strip and responsive program and publication sections.
+- Rebuilt the sticky header, dropdowns, modal mobile navigation, site directory and footer. Added keyboard dismissal, skip navigation, route focus and page titles.
+- Extracted public records and source links into reusable reading pages. Preserved the existing routes, dated officer records, example topic disclaimers and limits of frontend-only services.
+- Added photo loading and unavailable states, informative descriptions and progressive motion that respects reduced motion.
+- Verified TypeScript and production build. Compared the previous and updated layouts in Chrome at 1440, 820 and 390 px. Checked heading count, loaded images and horizontal overflow for 18 route cases at 320, 390, 820, 1040 and 1440 px. Exercised dropdown dismissal, mobile navigation and gallery controls.
+- No new dependencies or backend integration. External publications and current office holders were not independently revalidated.
+
 ## 0.1.4 — 2026-12-22
 
 - Adjusted homepage layout, heading scale, navigation surface, carousel framing and shortcut grid for a compact editorial presentation.

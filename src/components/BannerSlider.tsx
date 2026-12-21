@@ -27,39 +27,40 @@ export function BannerSlider() {
     return () => media.removeEventListener('change', handleChange);
   }, []);
 
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   if (!banners.length) return null;
-
-  function move(direction: number) {
-    setActive(i => (i + direction + banners.length) % banners.length);
+  const descriptions: Record<string, string> = {
+    'banner-1.jpg': 'Pengurus PKB dalam konferensi pers',
+    'banner-2.jpg': 'Peringatan hari lahir PKB di atas panggung',
+    'banner-3.jpg': 'Pertemuan pengurus di depan lambang PKB',
+  };
+  const [current] = banners[active];
+  function select(index: number) {
+    setPlaying(false);
+    setActive((index + banners.length) % banners.length);
   }
 
-  return (
-    <section className="banner-shell min-w-0" aria-label="Galeri kegiatan" aria-roledescription="carousel"
-      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      onFocusCapture={event => { if (!(event.target as HTMLElement).closest('[data-playback]')) setPlaying(false); }}>
-      <div className="banner-frame">
-        {banners.map(([path, url], index) => (
-          <img key={path} src={url} alt={`Dokumentasi kegiatan ${branding.name}, foto ${index + 1}`}
-            aria-hidden={index !== active}
-            className={`banner-image ${index === active ? 'is-active' : ''}`}
-            fetchPriority={index === 0 ? 'high' : 'auto'} />
-        ))}
-      </div>
-      {banners.length > 1 && <div className="banner-controls">
-        <div className="flex min-w-0 items-center gap-2.5" aria-label="Pilih foto">
-          {banners.map(([path], index) => (
-            <button key={path} type="button" onClick={() => setActive(index)}
-              className={`banner-dot ${index === active ? 'is-active' : ''}`}
-              aria-label={`Tampilkan foto ${index + 1}`} aria-current={index === active ? 'true' : undefined} />
-          ))}
-          <span className="ml-1 text-xs tabular-nums text-white/65">{active + 1} / {banners.length}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button className="banner-button" data-playback type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? 'Jeda slideshow' : 'Putar slideshow'}>{playing ? <Pause size={15} /> : <Play size={15} />}</button>
-          <button className="banner-button" type="button" onClick={() => move(-1)} aria-label="Foto sebelumnya"><ChevronLeft size={19} /></button>
-          <button className="banner-button" type="button" onClick={() => move(1)} aria-label="Foto berikutnya"><ChevronRight size={19} /></button>
-        </div>
-      </div>}
-    </section>
-  );
+  return <section className="gallery" aria-label="Galeri kegiatan" aria-roledescription="karusel"
+    onPointerEnter={event => setHovered(event.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}
+    onFocusCapture={event => { if (event.target.matches(':focus-visible')) setPlaying(false); }}>
+    <div className="photos">
+      {banners.map(([path, url], index) => <img key={path} src={url}
+        alt={descriptions[path.split('/').pop()!] ?? 'Dokumentasi ' + branding.name}
+        aria-hidden={index !== active} fetchPriority={index === 0 ? 'high' : 'auto'}
+        onLoad={() => setLoaded(value => ({ ...value, [path]: true }))}
+        onError={() => setLoaded(value => ({ ...value, [path]: false }))} />)}
+      {!loaded[current] && <span role="status">{loaded[current] === false ? 'Foto tidak tersedia' : 'Memuat foto…'}</span>}
+    </div>
+    {banners.length > 1 && <div className="controls">
+      <button aria-label={playing ? 'Jeda galeri' : 'Putar galeri'} onClick={() => { setHovered(false); setPlaying(!playing); }}>
+        {playing ? <Pause size={16} /> : <Play size={16} />}
+      </button>
+      <span aria-live={playing ? 'off' : 'polite'}>{String(active + 1).padStart(2, '0')} / {String(banners.length).padStart(2, '0')}</span>
+      <div className="steps">{banners.map(([path], index) => <button key={path}
+        aria-label={'Tampilkan foto ' + (index + 1)} aria-current={index === active}
+        onClick={() => select(index)} />)}</div>
+      <button aria-label="Foto sebelumnya" onClick={() => select(active - 1)}><ChevronLeft /></button>
+      <button aria-label="Foto berikutnya" onClick={() => select(active + 1)}><ChevronRight /></button>
+    </div>}
+  </section>;
 }
