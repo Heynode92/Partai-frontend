@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6 — 2026-12-22
+
+- Added a floating help launcher with links to the existing secretariat and public feedback pages. The panel does not collect messages or imply live chat is staffed.
+- Supports keyboard opening, Escape dismissal, and a direct contact link on browsers without popovers.
+- Passed typecheck, production build, and Chromium interaction checks at five desktop and mobile viewport sizes.
+
 ## 0.2.5 — 2026-12-22
 
 - Split the desktop header into a dedicated identity row and a floating glass navigation dock. Keep only the dock pinned as the visitor scrolls.

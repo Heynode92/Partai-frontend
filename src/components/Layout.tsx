@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { branding } from '../lib/branding';
 import { groups } from '../data/navigation';
+import { SupportWidget } from './SupportWidget';
 
 function Brand({ masthead = false }: { masthead?: boolean }) {
   return <Link to="/" className="brand" aria-label={branding.name + ', beranda'}>
@@ -196,5 +197,6 @@ export function Layout() {
     <Header />
     <main ref={main} id="content" tabIndex={-1}><Outlet /></main>
     <Footer />
+    <SupportWidget key={location.key} />
   </>;
 }
