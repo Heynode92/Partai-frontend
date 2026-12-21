@@ -1,16 +1,65 @@
-import { ArrowDown,ArrowRight,ArrowUpRight,ChevronRight,Compass,FileCheck2,MessageSquareText,ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, FileCheck2, ShieldCheck, CalendarDays, MessageSquareText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { programs } from '../data/content';
-import { EmptyState,Eyebrow,SectionHeading } from '../components/UI';
-const principles=[{index:'01',title:'Integritas',detail:'Menempatkan akuntabilitas sebagai prinsip dasar organisasi.'},{index:'02',title:'Keterbukaan',detail:'Mendorong akses yang jelas terhadap informasi publik.'},{index:'03',title:'Partisipasi',detail:'Membuka ruang dialog bagi semua lapisan masyarakat.'}];
-export function Home(){return <>
-<section className="relative isolate overflow-hidden bg-forest text-white"><div className="absolute inset-0 z-[-1] bg-[radial-gradient(ellipse_at_80%_22%,rgba(160,173,117,.26),transparent_40%),radial-gradient(ellipse_at_90%_95%,rgba(65,112,107,.3),transparent_50%)]"/><div className="absolute right-[-115px] top-[-65px] hidden h-[820px] w-[820px] rounded-full border border-white/10 lg:block"/><div className="absolute right-[20px] top-[25px] hidden h-[680px] w-[680px] rounded-full border border-white/10 lg:block"/><div className="absolute right-[135px] top-[140px] hidden h-[450px] w-[450px] rounded-full border border-white/10 lg:block"/>
-<div className="container-site relative grid min-h-[625px] items-center gap-10 py-16 lg:grid-cols-[1.1fr_.9fr] lg:py-24"><div className="relative z-10"><Eyebrow light>SEBUAH RUANG UNTUK INDONESIA</Eyebrow><h1 className="mt-8 max-w-[770px] font-display text-[clamp(3.7rem,6vw,6.9rem)] font-semibold leading-[.99] tracking-[-.075em]">Masa depan <span className="text-sage">dibangun</span> bersama.</h1><p className="mt-8 max-w-[540px] text-[15px] leading-8 text-white/65 md:text-[17px]">Menghadirkan ruang terbuka untuk gagasan, partisipasi, dan dialog yang memberi tempat bagi setiap suara masyarakat.</p><div className="mt-10 flex flex-wrap gap-3"><Link to="/profil" className="inline-flex items-center gap-3 bg-sage px-6 py-4 text-[13px] font-bold text-forest transition hover:bg-white">Kenali Lebih Dekat <ArrowUpRight className="size-4"/></Link><Link to="/program" className="inline-flex items-center gap-3 border border-white/25 px-6 py-4 text-[13px] font-semibold text-white transition hover:bg-white/10">Jelajahi Program <ArrowRight className="size-4"/></Link></div></div>
-<div className="relative hidden h-[520px] items-center justify-center lg:flex"><div className="relative flex size-[420px] items-center justify-center"><div className="absolute inset-0 rotate-12 border border-sage/35"/><div className="absolute inset-[30px] -rotate-12 border border-sage/25"/><div className="absolute inset-[70px] flex items-center justify-center rounded-full border border-sage/35 bg-[radial-gradient(circle_at_42%_40%,#44645a,#0a292d_70%)] shadow-[0_0_100px_rgba(169,187,149,.10)]"><div className="text-center"><span className="font-display text-[185px] font-bold leading-none tracking-[-.14em] text-white/90">P<span className="text-sage">.</span></span><div className="-mt-5 text-xs font-bold uppercase tracking-[.46em] text-sage">Indonesia</div></div></div><span className="absolute -right-10 top-12 text-[10px] font-bold tracking-[.3em] text-white/35">01 — PARTISIPASI</span><span className="absolute -bottom-6 left-0 text-[10px] font-bold tracking-[.3em] text-white/35">02 — KETERBUKAAN</span></div></div></div>
-<div className="border-t border-white/15"><div className="container-site flex items-center justify-between py-5 text-[11px] font-semibold uppercase tracking-[.17em] text-white/50"><span>Gagasan. Aksi. Perubahan.</span><a href="#fokus" className="flex items-center gap-2 hover:text-white">Jelajahi <ArrowDown className="size-4"/></a></div></div></section>
-<section className="bg-paper py-20 md:py-28" id="fokus"><div className="container-site grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20"><div><Eyebrow>LANDASAN KAMI</Eyebrow><h2 className="mt-6 max-w-[500px] font-display text-[42px] font-semibold leading-[1.08] tracking-[-.06em] md:text-[58px]">Berangkat dari nilai. Bergerak untuk kemajuan.</h2><Link to="/visi-misi" className="mt-9 inline-flex items-center gap-3 border-b border-ink pb-1 text-[13px] font-bold">Lihat visi & misi <ArrowUpRight className="size-4"/></Link></div><div className="border-t border-border">{principles.map(v=><div key={v.index} className="grid grid-cols-[56px_1fr] gap-5 border-b border-border py-7"><div className="font-display text-2xl text-olive">{v.index}</div><div><h3 className="font-display text-[24px] font-semibold tracking-[-.035em]">{v.title}</h3><p className="mt-2 max-w-[480px] text-sm leading-7 text-muted">{v.detail}</p></div></div>)}</div></div></section>
-<section className="bg-mist py-20 md:py-28"><div className="container-site"><SectionHeading eyebrow="PRIORITAS & GAGASAN" title="Fokus pada yang berarti." description="Enam area contoh struktur program. Konten resmi diterbitkan melalui CMS setelah backend terhubung." action="Semua program" to="/program"/><div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">{programs.map((p,i)=><Link key={p.slug} to={`/program/${p.slug}`} className="group relative flex min-h-[260px] flex-col justify-between bg-paper p-7 transition hover:bg-white md:p-9"><div className="flex items-start justify-between"><p.icon className="size-8 text-olive" strokeWidth={1.35}/><span className="font-display text-sm text-muted/50">0{i+1}</span></div><div><span className="text-[10px] font-bold tracking-[.18em] text-olive">{p.category}</span><h3 className="mt-3 font-display text-[25px] font-semibold leading-tight tracking-[-.04em]">{p.title}</h3><p className="mt-3 text-[13px] leading-6 text-muted">{p.summary}</p></div><ArrowUpRight className="absolute bottom-8 right-8 size-5 text-forest opacity-0 transition group-hover:opacity-100"/></Link>)}</div></div></section>
-<section className="bg-paper py-20 md:py-28"><div className="container-site"><SectionHeading eyebrow="INFORMASI PUBLIK" title="Informasi yang terbuka." description="Akses perkembangan organisasi, kegiatan, dan dokumen publik dari satu tempat." action="Pusat transparansi" to="/transparansi"/><div className="grid gap-5 md:grid-cols-3">{[{icon:Compass,title:'Struktur Organisasi',text:'Kenali susunan dan pembagian peran dalam organisasi.',to:'/struktur'},{icon:FileCheck2,title:'Pusat Dokumen',text:'Dokumen resmi dan publikasi organisasi pada satu halaman.',to:'/dokumen'},{icon:ShieldCheck,title:'Transparansi',text:'Ruang pelaporan dan akuntabilitas publik.',to:'/transparansi'}].map(item=><Link key={item.to} to={item.to} className="group flex min-h-64 flex-col justify-between border border-border p-7 transition hover:border-olive"><item.icon className="size-8 text-olive" strokeWidth={1.4}/><div><h3 className="font-display text-2xl font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted">{item.text}</p></div><div className="flex items-center gap-2 text-xs font-bold text-forest">Selengkapnya <ArrowUpRight className="size-4"/></div></Link>)}</div></div></section>
-<section className="bg-mist py-20 md:py-28"><div className="container-site"><SectionHeading eyebrow="KABAR & KEGIATAN" title="Kabar terbaru." description="Berita akan muncul setelah dipublikasikan melalui sistem pengelolaan konten." action="Lihat berita" to="/berita"/><EmptyState title="Belum ada berita yang dipublikasikan" description="Konten berita akan ditampilkan setelah redaksi menerbitkannya. Tidak ada kegiatan atau artikel fiktif."/></div></section>
-<section className="relative overflow-hidden bg-forest py-20 text-white md:py-28"><div className="container-site relative grid items-center gap-10 lg:grid-cols-[1fr_auto]"><div><Eyebrow light>PARTISIPASI MASYARAKAT</Eyebrow><h2 className="mt-6 max-w-[820px] font-display text-[43px] font-semibold leading-[1.08] tracking-[-.06em] md:text-[63px]">Setiap suara layak untuk didengar.</h2><p className="mt-6 max-w-[600px] text-base leading-8 text-white/60">Temukan informasi tentang kanal aspirasi dan bagaimana masukan masyarakat dapat menjadi bagian dari dialog.</p></div><Link to="/aspirasi" className="inline-flex items-center justify-center gap-4 self-start bg-sage px-7 py-5 text-sm font-bold text-forest hover:bg-white lg:self-center">Sampaikan Aspirasi <MessageSquareText className="size-5"/></Link></div><div className="container-site mt-14 border-t border-white/15 pt-5"><Link to="/keanggotaan" className="flex items-center justify-between text-sm text-white/60 hover:text-white"><span>Pelajari informasi keanggotaan</span><ChevronRight className="size-5"/></Link></div></section>
-</>}
+import { EmptyState, SectionHeading } from '../components/UI';
+import { branding } from '../lib/branding';
+import { BannerSlider } from '../components/BannerSlider';
+
+const shortcuts = [
+  { icon: Compass, title: 'Struktur Organisasi', text: 'Susunan kepengurusan', to: '/struktur' },
+  { icon: CalendarDays, title: 'Agenda', text: 'Jadwal kegiatan', to: '/agenda' },
+  { icon: FileCheck2, title: 'Pusat Dokumen', text: 'Dokumen dan publikasi', to: '/dokumen' },
+  { icon: ShieldCheck, title: 'Transparansi', text: 'Informasi dan laporan publik', to: '/transparansi' },
+];
+
+export function Home() {
+  return <>
+    <section className="home-hero text-white">
+      <div className="container-site grid items-center gap-10 py-12 lg:grid-cols-[1fr_1.12fr] lg:gap-12 lg:py-20">
+        <div className="min-w-0">
+          <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-sage"><span className="h-px w-8 bg-gold" /> Informasi organisasi</div>
+          <h1 className="font-display text-[clamp(2.7rem,5.4vw,5.1rem)] font-bold leading-[1.07] tracking-[-.055em]">{branding.organizationName}</h1>
+          <p className="mt-6 max-w-[470px] text-base leading-8 text-white/80">Akses informasi organisasi, program, kegiatan, dan dokumen publik dalam satu tempat.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/profil" className="hero-primary">Profil Organisasi <ArrowUpRight size={17} /></Link>
+            <Link to="/berita" className="hero-secondary">Berita & Publikasi <ArrowRight size={17} /></Link>
+          </div>
+        </div>
+        <BannerSlider />
+      </div>
+    </section>
+    <section className="container-site relative z-10 -mt-4">
+      <nav aria-label="Akses cepat" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {shortcuts.map(item => <Link className="gloss-card group flex items-center gap-3 p-5" key={item.to} to={item.to}>
+          <span className="gloss-icon"><item.icon size={22} strokeWidth={1.7} /></span>
+          <span className="min-w-0"><span className="block text-sm font-bold">{item.title}</span><span className="mt-1 block text-xs leading-5 text-muted">{item.text}</span></span>
+          <ArrowUpRight size={16} className="ml-auto shrink-0 text-olive transition-transform group-hover:translate-x-0.5" />
+        </Link>)}
+      </nav>
+    </section>
+    <section className="section-pad">
+      <div className="container-site">
+        <SectionHeading eyebrow="PROGRAM & KEBIJAKAN" title="Bidang program." description="Contoh kategori program; informasi kebijakan resmi belum dipublikasikan." action="Semua program" to="/program" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {programs.map(p => <Link key={p.slug} to={`/program/${p.slug}`} className="gloss-card group flex min-h-56 flex-col p-7">
+            <div className="flex items-center justify-between"><span className="gloss-icon"><p.icon size={24} strokeWidth={1.6} /></span><ArrowUpRight size={19} className="text-olive transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div>
+            <h3 className="mt-6 font-display text-[22px] font-bold tracking-[-.035em]">{p.title}</h3>
+            <p className="mt-3 text-sm leading-7 text-muted">{p.summary}</p>
+          </Link>)}
+        </div>
+      </div>
+    </section>
+    <section className="section-pad bg-mist">
+      <div className="container-site">
+        <SectionHeading eyebrow="BERITA & PUBLIKASI" title="Kabar terbaru." action="Lihat berita" to="/berita" />
+        <EmptyState title="Belum ada berita yang dipublikasikan" description="Berita dan kegiatan akan tersedia setelah diterbitkan." />
+      </div>
+    </section>
+    <section className="section-pad">
+      <div className="container-site grid gap-4 md:grid-cols-2">
+        <Link className="gloss-card group flex flex-col items-start p-8 md:p-10" to="/visi-misi"><span className="gloss-icon"><Compass size={24} /></span><h2 className="mt-6 font-display text-3xl font-bold tracking-tight">Visi & Misi</h2><p className="mt-3 text-sm leading-7 text-muted">Informasi mengenai arah dan tujuan organisasi.</p><span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-olive">Lihat informasi <ArrowUpRight size={16} /></span></Link>
+        <Link className="gloss-card group flex flex-col items-start p-8 md:p-10" to="/aspirasi"><span className="gloss-icon"><MessageSquareText size={24} /></span><h2 className="mt-6 font-display text-3xl font-bold tracking-tight">Aspirasi Masyarakat</h2><p className="mt-3 text-sm leading-7 text-muted">Informasi mengenai kanal masukan masyarakat.</p><span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-olive">Lihat informasi <ArrowUpRight size={16} /></span></Link>
+      </div>
+    </section>
+  </>;
+}

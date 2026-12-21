@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 — 2026-12-22
+
+### Changed
+- Adopted an emerald, white and gold glossy institutional theme across public pages.
+- Replaced the generic brand mark with the provided party icon and favicon, and centralized configurable brand identity.
+- Reworked the homepage with an aspect-ratio-preserving banner carousel, automatic and manual controls, and responsive information cards.
+- Added reduced-motion handling and Vite client type declarations.
+
+### Validation
+- TypeScript and Vite production build passed.
+- Browser visual checks unavailable because the Chromium executable is missing.
+
 ## 0.1.0 — 2026-12-21
 
 ### Added
@@ -13,3 +25,4 @@
 - Frontend only; no functional CMS, member authentication, application form, or aspiration submission.
 - All party branding and published factual data must be supplied and verified before official release.
 - Local install/build validation unavailable in current execution environment.
+
