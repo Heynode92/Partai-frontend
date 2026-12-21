@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-12-22
+
+- Added progressive scroll entrance animations across public content sections using native IntersectionObserver.
+- Preserved reduced-motion preferences, keyboard focus visibility and route cleanup without new dependencies.
+- Typecheck, production build and browser validation pending.
+
+
 ## 0.1.2 — 2026-12-22
 
 - Added sourced institutional information, historical leadership records, public documents and official publication links.

@@ -66,3 +66,8 @@ button { cursor: pointer; }
 .page-hero{background:radial-gradient(ellipse at 90% 0%,#d4eadb,transparent 65%),linear-gradient(115deg,#fff,#edf5ef);position:relative;border-bottom:2px solid #c6a95c}
 .gloss-card{border-radius:8px;background:linear-gradient(155deg,#fff 35%,#f1f7f3);box-shadow:0 12px 36px rgb(15 55 35 / .065),inset 0 1px white}
 .home-hero{border-bottom:2px solid #c6a95c}
+
+/* Progressive, one-time scroll entrance; content remains available without JavaScript. */
+.scroll-reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
+.scroll-reveal.scroll-reveal-visible, .scroll-reveal:focus-within { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .scroll-reveal { opacity: 1; transform: none; transition: none; } }
